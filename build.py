@@ -209,15 +209,18 @@ def build():
     teile = []
     nav = []
     anzahl = 0
+    nr = -1
     for i, (kat, emo, items) in enumerate(LISTE):
         kid = f"k{i}"
         nav.append(f'<a href="#{kid}">{emo} {html.escape(kat)}</a>')
         karten = []
         for name, notiz, budget in items:
             anzahl += 1
+            nr += 1
             karten.append(
                 f'<a class="item" href="{html.escape(link(name))}" target="_blank" rel="sponsored nofollow noopener" '
-                f'data-b="{len(budget)}"><span class="b">{budget}</span><strong>{html.escape(name)}</strong>'
+                f'data-b="{len(budget)}"><span class="pic"><img src="img/{nr}.webp" alt="{html.escape(name)} (Symbolbild)" loading="lazy" width="400" height="400"><em>Symbolbild</em></span>'
+                f'<span class="b">{budget}</span><strong>{html.escape(name)}</strong>'
                 f'<small>{html.escape(notiz)}</small><span class="go">Auf Amazon ansehen →</span></a>')
         teile.append(f'<section id="{kid}"><h2>{emo} {html.escape(kat)} <span>{len(items)}</span></h2>'
                      f'<div class="grid">{"".join(karten)}</div></section>')
@@ -243,6 +246,9 @@ h2{{margin:36px 0 14px;font-size:22px}}h2 span{{font-size:13px;color:var(--mut);
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}}
 .item{{display:flex;flex-direction:column;gap:4px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--txt);text-decoration:none;transition:.15s}}
 .item:hover{{border-color:var(--acc);transform:translateY(-2px)}}.item small{{color:var(--mut)}}
+.pic{{position:relative;display:block;margin:-14px -14px 8px;border-radius:12px 12px 0 0;overflow:hidden;aspect-ratio:1/1;background:#1d1728}}
+.pic img{{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}}.item:hover .pic img{{transform:scale(1.05)}}
+.pic em{{position:absolute;right:8px;bottom:8px;font-style:normal;font-size:11px;color:#fff;background:#000a;padding:2px 7px;border-radius:5px}}
 .item .b{{align-self:flex-start;font-size:12px;color:var(--acc2);border:1px solid #22d3ee55;border-radius:6px;padding:1px 7px}}
 .item .go{{margin-top:auto;padding-top:8px;font-size:13px;color:var(--acc)}}
 footer{{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px;border-top:1px solid var(--line)}}footer a{{color:var(--acc)}}
@@ -250,7 +256,7 @@ footer{{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px;bord
 <header><div class="logo">GG</div><h1>Die große <em>Gaming-Zubehör</em>-Liste</h1>
 <p>{anzahl} Empfehlungen aus den GG-Setup-Videos und darüber hinaus – von der Maus bis zum Stream-Setup. € = günstig, €€ = Mittelklasse, €€€ = High-End.</p>
 <div class="filter"><button class="on" data-f="0">Alle</button><button data-f="1">€</button><button data-f="2">€€</button><button data-f="3">€€€</button></div>
-<p class="hinweis"><strong>Anzeige:</strong> Alle Links führen zu Amazon und sind Affiliate-Links. Kaufst du darüber, bekommt GG Setup eine kleine Provision – für dich ändert sich der Preis nicht. Preise ändern sich ständig, deshalb steht hier kein Preis: Der aktuelle Preis steht immer bei Amazon.</p></header>
+<p class="hinweis"><strong>Anzeige:</strong> Alle Links führen zu Amazon und sind Affiliate-Links. Kaufst du darüber, bekommt GG Setup eine kleine Provision – für dich ändert sich der Preis nicht. Preise ändern sich ständig, deshalb steht hier kein Preis: Der aktuelle Preis steht immer bei Amazon. Die Bilder sind KI-Symbolbilder der Produktart – das echte Produkt siehst du bei Amazon.</p></header>
 <nav>{"".join(nav)}</nav>
 <main>{"".join(teile)}</main>
 <footer>GG Setup · <a href="https://www.youtube.com/@GGSetupDE">YouTube @GGSetupDE</a><br>Als Amazon-Partner verdienen wir an qualifizierten Verkäufen.</footer>
